@@ -10,7 +10,7 @@ import (
 
 func TestOpenRouteServiceGeocodesAndRoutes(t *testing.T) {
 	mux := http.NewServeMux()
-	mux.HandleFunc("/geocode/search", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/pelias/v1/search", func(w http.ResponseWriter, r *http.Request) {
 		if r.Header.Get("Authorization") != "test-key" {
 			t.Fatalf("Authorization = %q", r.Header.Get("Authorization"))
 		}
@@ -23,7 +23,7 @@ func TestOpenRouteServiceGeocodesAndRoutes(t *testing.T) {
 			}},
 		})
 	})
-	mux.HandleFunc("/v2/directions/driving-car", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/openrouteservice/v2/directions/driving-car", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
 			t.Fatalf("method = %s", r.Method)
 		}
@@ -64,6 +64,13 @@ func TestOpenRouteServiceGeocodesAndRoutes(t *testing.T) {
 	}
 	if distance != 12345 {
 		t.Fatalf("distance = %v", distance)
+	}
+}
+
+func TestOpenRouteServiceDefaultsToHeiGIT(t *testing.T) {
+	client := NewOpenRouteService("test-key", "", nil)
+	if client.baseURL != "https://api.heigit.org" {
+		t.Fatalf("base URL = %q", client.baseURL)
 	}
 }
 

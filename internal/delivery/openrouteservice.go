@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-const defaultOpenRouteServiceURL = "https://api.openrouteservice.org"
+const defaultOpenRouteServiceURL = "https://api.heigit.org"
 
 type OpenRouteService struct {
 	apiKey  string
@@ -33,7 +33,7 @@ func NewOpenRouteService(apiKey, baseURL string, httpClient *http.Client) *OpenR
 }
 
 func (c *OpenRouteService) Geocode(ctx context.Context, address Address) (Coordinates, error) {
-	endpoint, err := url.Parse(c.baseURL + "/geocode/search")
+	endpoint, err := url.Parse(c.baseURL + "/pelias/v1/search")
 	if err != nil {
 		return Coordinates{}, err
 	}
@@ -79,7 +79,7 @@ func (c *OpenRouteService) DrivingDistanceMeters(ctx context.Context, origin, de
 	if err != nil {
 		return 0, err
 	}
-	request, err := http.NewRequestWithContext(ctx, http.MethodPost, c.baseURL+"/v2/directions/driving-car", bytes.NewReader(body))
+	request, err := http.NewRequestWithContext(ctx, http.MethodPost, c.baseURL+"/openrouteservice/v2/directions/driving-car", bytes.NewReader(body))
 	if err != nil {
 		return 0, err
 	}
